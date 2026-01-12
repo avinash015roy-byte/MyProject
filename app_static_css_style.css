@@ -1,0 +1,118 @@
+/* app/static/css/style.css
+   Calm, minimal styles with soft colors, mobile responsive.
+   This is intentionally light — we'll expand with component-specific styles later.
+*/
+
+:root{
+  --bg:#f7faf9;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#8fb9a8; /* soft green-teal */
+  --accent-2:#f6d6d6; /* soft warm */
+  --text:#0f172a;
+  --radius:10px;
+  --max-width:960px;
+  --container-padding:16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+}
+
+.container{
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:var(--container-padding);
+}
+
+/* Header */
+.site-header{
+  background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+  border-bottom:1px solid rgba(0,0,0,0.04);
+  padding:12px 0;
+}
+.logo a{
+  text-decoration:none;
+  color:var(--text);
+  font-weight:600;
+  font-size:1.1rem;
+}
+.nav{float:right}
+.btn{
+  display:inline-block;
+  padding:6px 12px;
+  border-radius:8px;
+  text-decoration:none;
+  color:var(--text);
+  border:1px solid rgba(0,0,0,0.06);
+  background:transparent;
+  margin-left:8px;
+}
+.btn.small{padding:4px 8px; font-size:0.9rem}
+.btn.primary{
+  background:var(--accent);
+  color:white;
+  border:none;
+}
+
+/* Hero */
+.hero{
+  text-align:center;
+  margin:28px 0;
+}
+.lead{color:var(--muted)}
+
+/* Grid */
+.grid{
+  display:grid;
+  gap:14px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  margin-top:18px;
+}
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:16px;
+  box-shadow: 0 2px 8px rgba(12,18,31,0.04);
+}
+
+/* Auth card */
+.auth-card{
+  max-width:420px;
+  margin:18px auto;
+  padding:18px;
+  background:var(--card);
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(12,18,31,0.06);
+}
+.form-row{margin-bottom:12px}
+.input{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid rgba(12,18,31,0.07);
+}
+
+/* Flashes */
+.flashes{margin-bottom:12px}
+.flash{padding:8px 12px;border-radius:8px;margin-bottom:8px}
+.flash.success{background:#d1fae5;color:#065f46}
+.flash.info{background:#eef2ff;color:#3730a3}
+.flash.warning{background:#fff7ed;color:#92400e}
+.flash.danger{background:#ffebee;color:#b91c1c}
+
+/* Footer */
+.site-footer{padding:20px 0;text-align:center;color:var(--muted);font-size:0.9rem}
+
+/* Responsive tweaks */
+@media (max-width:640px){
+  .nav{display:block; text-align:right; margin-top:8px}
+  .logo{float:none}
+}

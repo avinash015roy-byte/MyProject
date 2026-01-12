@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Sign up — Graceful Days{% endblock %}
+
+{% block content %}
+  <div class="auth-card">
+    <h2>Create Account</h2>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <div class="form-row">
+        {{ form.email.label }}<br>
+        {{ form.email(class="input") }}
+      </div>
+      <div class="form-row">
+        {{ form.password.label }}<br>
+        {{ form.password(class="input") }}
+      </div>
+      <div class="form-row">
+        {{ form.confirm.label }}<br>
+        {{ form.confirm(class="input") }}
+      </div>
+      <div class="form-row">
+        {{ form.submit(class="btn primary") }}
+      </div>
+    </form>
+    <p class="muted">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+  </div>
+{% endblock %}

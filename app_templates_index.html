@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Home — Graceful Days{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h2>Welcome to Graceful Days</h2>
+    <p class="lead">A calm place to plan your day, practice gratitude, and journal your thoughts.</p>
+
+    {% if current_user.is_authenticated %}
+      <div class="grid">
+        <div class="card">
+          <h3>Today's Tasks</h3>
+          <p>Placeholder — tasks will appear here.</p>
+        </div>
+        <div class="card">
+          <h3>Today's Routine</h3>
+          <p>Morning / Afternoon / Evening</p>
+        </div>
+        <div class="card">
+          <h3>Gratitude & Kindness</h3>
+          <p>Quick entry and calendar</p>
+        </div>
+      </div>
+    {% else %}
+      <p>Please <a href="{{ url_for('auth.signup') }}">sign up</a> or <a href="{{ url_for('auth.login') }}">log in</a> to begin.</p>
+    {% endif %}
+  </section>
+{% endblock %}
